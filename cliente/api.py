@@ -7,24 +7,32 @@ TIMEOUT = 5
 
 def listar_activos():
     """Devuelve la lista de activos obtenida del servicio."""
-    # TODO 1: realiza una solicitud GET a /activos.
-    # Usa BASE_URL y TIMEOUT, verifica la respuesta y devuelve su JSON.
-    raise NotImplementedError("TODO 1: programar GET /api/activos en cliente/api.py")
+    respuesta = requests.get(f"{BASE_URL}/activos", timeout=TIMEOUT)
+    respuesta.raise_for_status()
+    return respuesta.json()
 
 
 def registrar_incidente(activo_id, descripcion, severidad):
     """Registra un incidente y devuelve la respuesta del servicio."""
-    # TODO 2: construye un diccionario con activo_id, descripcion y severidad.
-    # Envíalo como JSON mediante POST a /incidentes.
-    # Usa TIMEOUT, verifica la respuesta y devuelve su JSON.
-    raise NotImplementedError("TODO 2: programar POST /api/incidentes en cliente/api.py")
+    datos = {
+        "activo_id": activo_id,
+        "descripcion": descripcion,
+        "severidad": severidad,
+    }
+    respuesta = requests.post(
+        f"{BASE_URL}/incidentes", json=datos, timeout=TIMEOUT
+    )
+    respuesta.raise_for_status()
+    return respuesta.json()
 
 
 def resolver_incidente(incidente_id, accion_tomada):
     """Marca un incidente como resuelto y devuelve la respuesta."""
-    # TODO 3: envía {"accion_tomada": accion_tomada} mediante PUT.
-    # La ruta es /incidentes/<incidente_id>/resolucion.
-    # Usa TIMEOUT, verifica la respuesta y devuelve su JSON.
-    raise NotImplementedError(
-        "TODO 3: programar PUT /api/incidentes/<id>/resolucion en cliente/api.py"
+    datos = {"accion_tomada": accion_tomada}
+    respuesta = requests.put(
+        f"{BASE_URL}/incidentes/{incidente_id}/resolucion",
+        json=datos,
+        timeout=TIMEOUT,
     )
+    respuesta.raise_for_status()
+    return respuesta.json()
