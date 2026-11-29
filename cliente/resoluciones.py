@@ -17,8 +17,7 @@ def resolver():
 
     respuesta = api.resolver_incidente(incidente_id, accion_tomada)
 
-    # TODO 6: muestra una confirmación con el id y el estado recibidos.
-    # La respuesta esperada tiene la forma {"id": 1, "estado": "resuelto"}.
-    raise NotImplementedError(
-        "TODO 6: mostrar la confirmación en cliente/resoluciones.py"
+    print(
+        f"Incidente actualizado correctamente. "
+        f"ID: {respuesta['id']} | Estado: {respuesta['estado']}"
     )

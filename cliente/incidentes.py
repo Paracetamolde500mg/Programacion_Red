@@ -24,8 +24,7 @@ def registrar():
 
     respuesta = api.registrar_incidente(activo_id, descripcion, severidad)
 
-    # TODO 5: muestra una confirmación con el id y el estado recibidos.
-    # La respuesta esperada tiene la forma {"id": 1, "estado": "abierto"}.
-    raise NotImplementedError(
-        "TODO 5: mostrar la confirmación en cliente/incidentes.py"
+    print(
+        f"Incidente registrado correctamente. "
+        f"ID: {respuesta['id']} | Estado: {respuesta['estado']}"
     )

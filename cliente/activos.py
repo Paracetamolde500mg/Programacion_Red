@@ -6,7 +6,11 @@ def listar():
     """Consulta los activos y los presenta al usuario."""
     datos = api.listar_activos()
 
-    # TODO 4: si la lista está vacía, informa que no hay activos.
-    # En caso contrario, recórrela y muestra el id y el nombre de cada activo.
-    # Puedes presentarlos como una tabla sencilla de texto.
-    raise NotImplementedError("TODO 4: mostrar los activos en cliente/activos.py")
+    if not datos:
+        print("No hay activos registrados.")
+        return
+
+    print("\nID    Nombre")
+    print("-" * 25)
+    for activo in datos:
+        print(f"{activo['id']:<5} {activo['nombre']}")
